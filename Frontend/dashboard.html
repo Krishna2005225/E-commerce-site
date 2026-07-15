@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ShopHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">Free shipping on orders over <span>₹999</span> | Use code <span>WELCOME10</span> for 10% off</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="nav-brand"><a href="/">Shop<span>Hub</span></a></div>
+            <div class="nav-links" id="nav-links">
+                <a href="/">Home</a>
+                <a href="/products.html">Products</a>
+                <a href="/cart.html" class="nav-cart">Cart <span id="cart-count" class="cart-badge">0</span></a>
+                <a href="/orders.html">Orders</a>
+                <a href="/dashboard.html">Dashboard</a>
+                <div class="nav-user-info">
+                    <span id="nav-user" class="nav-user-avatar" style="display:none"></span>
+                    <button id="logout-btn" class="btn btn-sm btn-outline" style="display:none" onclick="logout()">Logout</button>
+                    <a href="/login.html" id="login-link" class="btn btn-sm btn-primary">Login</a>
+                </div>
+            </div>
+            <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+        </div>
+    </nav>
+
+    <section class="section" style="background:var(--bg)">
+        <div class="container">
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <p>Manage your account and orders</p>
+            </div>
+
+            <div id="dashboard-unauthorized" class="empty-state" style="display:none">
+                <p>Please login to view your dashboard</p>
+                <a href="/login.html" class="btn btn-primary">Login</a>
+            </div>
+
+            <div id="dashboard-content" style="display:none">
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="switchDashTab('customer')">Customer Dashboard</button>
+                    <button class="tab-btn" onclick="switchDashTab('admin')">Admin Dashboard</button>
+                </div>
+
+                <div id="customer-dash" class="dash-panel">
+                    <div class="stats-grid">
+                        <div class="stat-card"><h3 id="stat-total-orders">0</h3><p>Total Orders</p></div>
+                        <div class="stat-card"><h3 id="stat-active-orders">0</h3><p>Active Orders</p></div>
+                        <div class="stat-card"><h3 id="stat-delivered-orders">0</h3><p>Delivered Orders</p></div>
+                    </div>
+                    <h3>Recent Orders</h3>
+                    <div id="recent-orders"></div>
+                </div>
+
+                <div id="admin-dash" class="dash-panel" style="display:none">
+                    <div class="admin-actions">
+                        <h3>Manage</h3>
+                        <div class="admin-grid">
+                            <div class="admin-card" onclick="showAdminSection('customers')">
+                                <h4>Customers</h4><p id="admin-cust-count">0</p>
+                            </div>
+                            <div class="admin-card" onclick="showAdminSection('categories')">
+                                <h4>Categories</h4><p id="admin-cat-count">0</p>
+                            </div>
+                            <div class="admin-card" onclick="showAdminSection('products')">
+                                <h4>Products</h4><p id="admin-prod-count">0</p>
+                            </div>
+                            <div class="admin-card" onclick="showAdminSection('cart')">
+                                <h4>Shopping Cart</h4><p id="admin-cart-count">0</p>
+                            </div>
+                            <div class="admin-card" onclick="showAdminSection('orders')">
+                                <h4>Orders</h4><p id="admin-order-count">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="admin-section" style="display:none">
+                        <div class="admin-section-header">
+                            <h3 id="admin-section-title"></h3>
+                            <button class="btn btn-sm btn-outline" onclick="hideAdminSection()">Back</button>
+                        </div>
+
+                        <div id="admin-add-form" style="display:none">
+                            <div id="admin-form-container"></div>
+                        </div>
+
+                        <button class="btn btn-primary btn-sm" id="admin-add-btn" onclick="showAdminAddForm()" style="margin-bottom:1rem">+ Add New</button>
+                        <div id="admin-table-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>ShopHub</h3>
+                    <p>Your one-stop destination for premium products at amazing prices. We bring the best shopping experience right to your doorstep.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/products.html">Products</a></li>
+                        <li><a href="/cart.html">Cart</a></li>
+                        <li><a href="/orders.html">Orders</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="/products.html?category=Electronics">Electronics</a></li>
+                        <li><a href="/products.html?category=Fashion">Fashion</a></li>
+                        <li><a href="/products.html?category=Home+and+Living">Home & Living</a></li>
+                        <li><a href="/products.html?category=Sports">Sports</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShopHub. All rights reserved. Built with Django & MongoDB.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>loadDashboard();</script>
+</body>
+</html>

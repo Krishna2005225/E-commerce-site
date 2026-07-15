@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - ShopHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">Free shipping on orders over <span>₹999</span> | Use code <span>WELCOME10</span> for 10% off</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="nav-brand"><a href="/">Shop<span>Hub</span></a></div>
+            <div class="nav-links" id="nav-links">
+                <a href="/">Home</a>
+                <a href="/products.html">Products</a>
+                <a href="/cart.html" class="nav-cart">Cart <span id="cart-count" class="cart-badge">0</span></a>
+                <a href="/orders.html">Orders</a>
+                <a href="/dashboard.html">Dashboard</a>
+                <div class="nav-user-info">
+                    <span id="nav-user" class="nav-user-avatar" style="display:none"></span>
+                    <button id="logout-btn" class="btn btn-sm btn-outline" style="display:none" onclick="logout()">Logout</button>
+                    <a href="/login.html" id="login-link" class="btn btn-sm btn-primary">Login</a>
+                </div>
+            </div>
+            <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+        </div>
+    </nav>
+
+    <section class="section" style="background:var(--bg)">
+        <div class="container">
+            <div class="page-header">
+                <h1>My <span>Orders</span></h1>
+                <p>Track and manage your orders</p>
+            </div>
+            <div id="orders-empty" class="empty-state" style="display:none">
+                <p>No orders yet</p>
+                <a href="/products.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+            <div id="orders-list" class="orders-list"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>ShopHub</h3>
+                    <p>Your one-stop destination for premium products at amazing prices. We bring the best shopping experience right to your doorstep.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/products.html">Products</a></li>
+                        <li><a href="/cart.html">Cart</a></li>
+                        <li><a href="/orders.html">Orders</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="/products.html?category=Electronics">Electronics</a></li>
+                        <li><a href="/products.html?category=Fashion">Fashion</a></li>
+                        <li><a href="/products.html?category=Home+and+Living">Home & Living</a></li>
+                        <li><a href="/products.html?category=Sports">Sports</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShopHub. All rights reserved. Built with Django & MongoDB.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>loadOrdersPage();</script>
+</body>
+</html>
